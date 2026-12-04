@@ -14,30 +14,32 @@
   <link id="pwa-icon" rel="icon" type="image/svg+xml" />
   <link id="pwa-apple-icon" rel="apple-touch-icon" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind CSS (tải khi có mạng, có CSS dự phòng khi mất mạng) -->
+  <script src="https://cdn.tailwindcss.com" onerror="window.__tailwindFailed = true;"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          animation: {
-            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'edge-breathe': 'edgeBreathe 2.4s ease-in-out infinite',
-          },
-          keyframes: {
-            edgeBreathe: {
-              '0%, 100%': { opacity: '0.75', transform: 'scaleY(1)' },
-              '50%': { opacity: '1', transform: 'scaleY(1.18)' },
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            animation: {
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'edge-breathe': 'edgeBreathe 2.4s ease-in-out infinite',
+            },
+            keyframes: {
+              edgeBreathe: {
+                '0%, 100%': { opacity: '0.75', transform: 'scaleY(1)' },
+                '50%': { opacity: '1', transform: 'scaleY(1.18)' },
+              }
             }
           }
         }
-      }
-    };
+      };
+    }
   </script>
 
   <!-- Google Fonts: Inter -->
@@ -46,7 +48,77 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    /* Tối ưu chạm cảm ứng & vùng an toàn tai thỏ trên Mobile */
+    /* CSS dự phòng khi mất mạng (không tải được Tailwind CDN) */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .min-h-screen { min-height: 100vh; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    html.dark body { background-color: #020617; color: #f8fafc; }
+    html:not(.dark) body { background-color: #f8fafc; color: #0f172a; }
+    html.dark .dark\:bg-slate-900 { background-color: #0f172a; }
+    html.dark .dark\:bg-slate-800 { background-color: #1e293b; }
+    html.dark .dark\:text-white { color: #ffffff; }
+    html.dark .dark\:text-slate-100 { color: #f1f5f9; }
+    html.dark .dark\:text-slate-300 { color: #cbd5e1; }
+    html.dark .dark\:text-slate-400 { color: #94a3b8; }
+    button { cursor: pointer; }
+
     * {
       -webkit-tap-highlight-color: transparent;
     }
@@ -62,7 +134,6 @@
       }
     }
 
-    /* Hiệu ứng hào quang cạnh trên màn hình (Top Screen-Edge Glow Aura) */
     #top-edge-aura {
       position: fixed;
       top: 0;
@@ -79,7 +150,6 @@
       opacity: 1;
     }
 
-    /* Thanh thông báo trượt nhẹ từ cạnh trên màn hình (tránh tai thỏ/camera đục lỗ) */
     #top-edge-banner {
       position: fixed;
       top: 0;
@@ -96,12 +166,10 @@
       opacity: 1;
     }
 
-    /* Bottom Sheet trượt mượt trên Mobile & Dialog giữa màn hình trên PC */
     .adaptive-modal-panel {
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
 
-    /* Tùy chỉnh thanh cuộn tinh tế */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -120,16 +188,12 @@
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-sans antialiased transition-colors duration-300 selection:bg-sky-500 selection:text-white">
 
-  <!-- Dải ánh sáng cảnh báo dịu mắt ở cạnh trên cùng màn hình -->
   <div id="top-edge-aura" class="animate-edge-breathe"></div>
 
-  <!-- Banner thông báo trượt từ cạnh trên màn hình xuống -->
   <div id="top-edge-banner" role="alert" aria-live="assertive">
     <div id="banner-card" class="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-2xl p-4 sm:p-5">
       <div class="flex items-start gap-3.5">
-        <div id="banner-icon-wrap" class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-white shadow-md">
-          <!-- Icon tiêm động bằng JS -->
-        </div>
+        <div id="banner-icon-wrap" class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-white shadow-md"></div>
         <div class="flex-1 min-w-0">
           <div class="flex items-center justify-between gap-2">
             <span id="banner-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400">
@@ -148,7 +212,6 @@
             Rời mắt khỏi màn hình máy tính/điện thoại và nhìn ra xa khoảng 6 mét trong 20 giây để mắt được thư giãn nhé!
           </p>
 
-          <!-- Nút hành động nhanh chuẩn cảm ứng -->
           <div class="flex flex-wrap items-center gap-2 mt-3.5">
             <button onclick="acknowledgeReminder()" id="banner-done-btn" class="min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] transition shadow-sm flex items-center gap-1.5">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -165,20 +228,16 @@
           </div>
         </div>
       </div>
-      <!-- Thanh tiến trình tự động ẩn -->
       <div class="w-full h-1 bg-slate-200/70 dark:bg-slate-800 rounded-full overflow-hidden mt-3.5">
         <div id="banner-progress" class="h-full bg-sky-500 transition-all duration-100 ease-linear" style="width: 100%;"></div>
       </div>
     </div>
   </div>
 
-  <!-- Toast thông báo nội bộ nhẹ nhàng (thay thế alert) -->
   <div id="toast-container" class="fixed bottom-20 sm:bottom-5 right-4 left-4 sm:left-auto z-50 flex flex-col items-center sm:items-end gap-2 sm:max-w-xs pointer-events-none"></div>
 
-  <!-- Thanh điều hướng trên cùng -->
   <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-lg">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
-      <!-- Logo & Tên ứng dụng -->
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 via-indigo-500 to-emerald-500 flex items-center justify-center text-white shrink-0 shadow-lg shadow-sky-500/20">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
@@ -198,17 +257,14 @@
         </div>
       </div>
 
-      <!-- Cụm nút chức năng nhanh trên Header -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Nút Xin Quyền Thông Báo Hệ Thống -->
-        <button id="notif-perm-btn" onclick="requestNotificationPermission()" class="min-h-[42px] px-2.5 sm:px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5 text-xs font-semibold" title="Cấp quyền thông báo hệ thống Windows / Android">
+        <button id="notif-perm-btn" onclick="requestNotificationPermission()" class="min-h-[42px] px-2.5 sm:px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5 text-xs font-semibold" title="Cấp quyền thông báo hệ thống để nổi lên khi dùng ứng dụng khác">
           <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
           </svg>
           <span class="hidden sm:inline" id="notif-perm-label">Thông báo OS</span>
         </button>
 
-        <!-- Nút Cài App -->
         <button onclick="openInstallModal()" class="min-h-[42px] px-2.5 sm:px-3 rounded-xl border border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 transition flex items-center gap-1.5 text-xs font-semibold" title="Cài đặt ứng dụng VươnVai">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -216,7 +272,6 @@
           <span class="hidden sm:inline">Cài App</span>
         </button>
 
-        <!-- Nút Đổi Giao Diện Sáng / Tối -->
         <button onclick="toggleTheme()" class="min-w-[42px] min-h-[42px] flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition" title="Chuyển chế độ Sáng / Tối">
           <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -229,26 +284,29 @@
     </div>
   </header>
 
-  <!-- Nội dung chính -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-5 sm:space-y-6">
 
-    <!-- Bảng điều khiển tổng quan & Tiện ích PC/Mobile -->
     <section class="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 sm:p-6 shadow-sm">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
         <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400">
-            <span id="global-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span id="global-status-text">Hệ thống đang hoạt động</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400">
+              <span id="global-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="global-status-text">Hệ thống đang hoạt động</span>
+            </div>
+            <span id="network-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <span id="network-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span id="network-status-text">Có mạng</span>
+            </span>
           </div>
           <h2 class="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white">
             Bảo vệ mắt, cổ & cột sống mọi lúc
           </h2>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
-            Dù đang ngồi học trên máy tính hay nằm lướt điện thoại, các chu kỳ đếm ngược song song sẽ nhắc bạn đúng lúc bằng ánh sáng cạnh trên màn hình, rung nhẹ và chuông báo dịu êm.
+            Dù đang ngồi học trên máy tính hay nằm lướt điện thoại, các chu kỳ đếm ngược song song sẽ nhắc bạn bằng thông báo hệ thống, cửa sổ nổi khi hỗ trợ, rung nhẹ và chuông báo dịu êm.
           </p>
         </div>
 
-        <!-- Nút điều khiển tổng trên PC/Tablet (Mobile có thanh điều khiển riêng ở cạnh dưới) -->
         <div class="hidden sm:flex flex-wrap items-center gap-2.5 shrink-0">
           <button onclick="startAllTimers()" class="min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 active:scale-[0.98] transition shadow-md shadow-sky-500/20 flex items-center gap-2">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -271,9 +329,8 @@
         </div>
       </div>
 
-      <!-- Thanh công cụ phản hồi chuyên biệt cho Điện thoại & Máy tính (Âm thanh, Rung nhẹ, Giữ sáng màn hình) -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-        <!-- Bật/Tắt Âm báo nhẹ -->
+      <!-- Thanh công cụ phản hồi chuyên biệt -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80">
         <button id="sound-toggle-btn" onclick="toggleSound()" class="min-h-[46px] px-3.5 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-between gap-2 text-left">
           <div class="flex items-center gap-2.5 min-w-0">
             <span id="sound-icon" class="shrink-0"></span>
@@ -285,7 +342,6 @@
           <span id="sound-pill" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">BẬT</span>
         </button>
 
-        <!-- Bật/Tắt Rung nhẹ trên Mobile -->
         <button id="vibrate-toggle-btn" onclick="toggleVibrate()" class="min-h-[46px] px-3.5 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-between gap-2 text-left">
           <div class="flex items-center gap-2.5 min-w-0">
             <span id="vibrate-icon" class="shrink-0"></span>
@@ -297,7 +353,6 @@
           <span id="vibrate-pill" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">BẬT</span>
         </button>
 
-        <!-- Bật/Tắt Giữ sáng màn hình (Screen Wake Lock) -->
         <button id="wakelock-toggle-btn" onclick="toggleWakeLock()" class="min-h-[46px] px-3.5 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-between gap-2 text-left">
           <div class="flex items-center gap-2.5 min-w-0">
             <span id="wakelock-icon" class="shrink-0"></span>
@@ -307,6 +362,21 @@
             </div>
           </div>
           <span id="wakelock-pill" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">TẮT</span>
+        </button>
+
+        <button id="overlay-toggle-btn" onclick="toggleOverlayMode()" class="min-h-[46px] px-3.5 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-between gap-2 text-left" title="Bắn thông báo hệ thống & thử mở cửa sổ nổi khi tới giờ">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="shrink-0 text-indigo-500">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p id="overlay-label" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 truncate">Nổi khi Fullscreen: Bật</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">OS Notify + Cửa sổ nổi khi hỗ trợ</p>
+            </div>
+          </div>
+          <span id="overlay-pill" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 shrink-0">BẬT</span>
         </button>
       </div>
 
@@ -336,7 +406,6 @@
       </div>
     </section>
 
-    <!-- Danh sách các thẻ bộ đếm nhắc nhở -->
     <section>
       <div class="flex items-center justify-between mb-3.5">
         <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -348,13 +417,10 @@
         </button>
       </div>
 
-      <div id="reminders-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        <!-- Các thẻ bộ đếm sẽ được render động tại đây -->
-      </div>
+      <div id="reminders-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
     </section>
   </main>
 
-  <!-- Thanh điều khiển cố định cạnh dưới màn hình dành riêng cho Mobile (Thao tác 1 tay cực tiện khi nằm trên giường) -->
   <nav aria-label="Thanh điều khiển nhanh trên điện thoại" class="sm:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-2xl">
     <div class="grid grid-cols-3 gap-2">
       <button onclick="startAllTimers()" class="min-h-[46px] rounded-xl text-xs font-bold text-white bg-gradient-to-r from-sky-600 to-indigo-600 active:scale-[0.97] transition flex flex-col items-center justify-center gap-0.5 shadow-sm">
@@ -378,10 +444,8 @@
     </div>
   </nav>
 
-  <!-- Modal Thêm / Chỉnh sửa lời nhắc nhở (Bottom Sheet trên Mobile, Dialog trên PC) -->
   <div id="reminder-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/65 backdrop-blur-sm">
     <div class="adaptive-modal-panel w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border-t sm:border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-6 shadow-2xl max-h-[92vh] overflow-y-auto">
-      <!-- Thanh kéo nhỏ trang trí kiểu Bottom Sheet trên Mobile -->
       <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-3 sm:hidden"></div>
 
       <div class="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-slate-800">
@@ -472,7 +536,6 @@
     </div>
   </div>
 
-  <!-- Modal Cài Đặt PWA (Bottom Sheet trên Mobile) -->
   <div id="install-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/65 backdrop-blur-sm">
     <div class="adaptive-modal-panel w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border-t sm:border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-6 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto mb-3 sm:hidden"></div>
@@ -486,7 +549,7 @@
         </button>
       </div>
 
-      <div class="mt-4 text-sm text-slate-600 dark:text-slate-300">
+      <div class="mt-4 text-sm text-slate-600 dark:text-slate-300 space-y-3">
         <div id="native-install-box" class="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/25">
           <p class="font-bold text-sky-600 dark:text-sky-400">Trình duyệt đã sẵn sàng cài đặt trực tiếp!</p>
           <p class="text-xs mt-1">Bấm nút bên dưới để cài VươnVai thành ứng dụng độc lập trên máy tính hoặc điện thoại của bạn.</p>
@@ -494,6 +557,9 @@
             Cài đặt VươnVai ngay
           </button>
         </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          Mẹo khi dùng ứng dụng khác toàn màn hình: bật <strong>Thông báo OS</strong> và <strong>Nổi khi Fullscreen</strong> để nhận thông báo hệ thống, rung nhẹ hoặc cửa sổ nổi nhỏ (khi trình duyệt hỗ trợ).
+        </p>
       </div>
 
       <div class="flex justify-end mt-5 pt-3 border-t border-slate-100 dark:border-slate-800">
@@ -505,9 +571,6 @@
   </div>
 
   <script>
-    /*************************************************************************
-     * 1. KHỞI TẠO PWA MANIFEST & SERVICE WORKER ĐỘNG TRONG 1 FILE DUY NHẤT
-     *************************************************************************/
     (function setupPWA() {
       try {
         const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -545,19 +608,47 @@
         const manifestUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
         document.getElementById('pwa-manifest').href = manifestUrl;
 
-        // Đăng ký Service Worker bằng Blob URL khi chạy trên HTTPS hoặc localhost
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
           const swCode = `
-            const CACHE_NAME = 'vuonvai-v1';
+            const CACHE_NAME = 'vuonvai-offline-v2';
             self.addEventListener('install', (event) => {
               self.skipWaiting();
             });
             self.addEventListener('activate', (event) => {
-              event.waitUntil(self.clients.claim());
+              event.waitUntil(
+                caches.keys().then((keys) =>
+                  Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                ).then(() => self.clients.claim())
+              );
             });
             self.addEventListener('fetch', (event) => {
+              if (event.request.method !== 'GET') return;
               event.respondWith(
-                fetch(event.request).catch(() => caches.match(event.request))
+                caches.match(event.request).then((cachedRes) => {
+                  const networkFetch = fetch(event.request)
+                    .then((networkRes) => {
+                      if (networkRes && networkRes.status === 200 && networkRes.type === 'basic') {
+                        const copy = networkRes.clone();
+                        caches.open(CACHE_NAME).then((cache) => {
+                          cache.put(event.request, copy);
+                          cache.put('./', copy.clone());
+                        });
+                      }
+                      return networkRes;
+                    })
+                    .catch(() => {
+                      if (cachedRes) return cachedRes;
+                      if (event.request.mode === 'navigate') {
+                        return caches.match('./') || caches.match(event.request);
+                      }
+                      return new Response('', { status: 503, statusText: 'Offline' });
+                    });
+
+                  if (event.request.mode === 'navigate') {
+                    return networkFetch;
+                  }
+                  return cachedRes || networkFetch;
+                })
               );
             });
             self.addEventListener('notificationclick', (event) => {
@@ -574,16 +665,20 @@
           `;
           const swBlob = new Blob([swCode], { type: 'application/javascript' });
           const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {
-            // Bỏ qua nếu môi trường sandbox hạn chế SW
-          });
+          navigator.serviceWorker.register(swUrl).then(() => {
+            if ('caches' in window) {
+              caches.open('vuonvai-offline-v2').then((cache) => {
+                cache.add(window.location.href).catch(() => {});
+                cache.add('./').catch(() => {});
+              });
+            }
+          }).catch(() => {});
         }
       } catch (e) {
         console.warn('PWA setup notice:', e);
       }
     })();
 
-    // Bắt sự kiện cài đặt PWA gốc của trình duyệt
     let deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -603,9 +698,6 @@
       deferredInstallPrompt = null;
     }
 
-    /*************************************************************************
-     * 2. BẢNG MÀU & DỮ LIỆU MẶC ĐỊNH CỦA 3 BỘ ĐẾM SỨC KHỎE
-     *************************************************************************/
     const COLOR_THEMES = {
       sky: {
         name: 'Xanh dương dịu mắt',
@@ -696,22 +788,19 @@
       reminders: [],
       soundEnabled: true,
       vibrateEnabled: true,
+      overlayWhenOtherApp: true,
       theme: 'dark',
       completedToday: 0,
       lastDate: new Date().toDateString()
     };
 
-    // Runtime timers & Screen Wake Lock
-    let runtimeTimers = {}; // { [id]: { remainingSec, totalSec, endTimeMs } }
+    let runtimeTimers = {};
     let wakeLockSentinel = null;
     let wakeLockDesired = false;
     let activeBannerReminderId = null;
     let bannerAutoHideTimer = null;
     let bannerProgressInterval = null;
 
-    /*************************************************************************
-     * 3. LƯU TRỮ & KHÔI PHỤC TRẠNG THÁI (LOCALSTORAGE - 100% RIÊNG TƯ)
-     *************************************************************************/
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -722,6 +811,7 @@
             : JSON.parse(JSON.stringify(DEFAULT_REMINDERS));
           appState.soundEnabled = typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true;
           appState.vibrateEnabled = typeof parsed.vibrateEnabled === 'boolean' ? parsed.vibrateEnabled : true;
+          appState.overlayWhenOtherApp = typeof parsed.overlayWhenOtherApp === 'boolean' ? parsed.overlayWhenOtherApp : true;
           appState.theme = parsed.theme === 'light' ? 'light' : 'dark';
 
           const today = new Date().toDateString();
@@ -739,14 +829,12 @@
         appState.reminders = JSON.parse(JSON.stringify(DEFAULT_REMINDERS));
       }
 
-      // Áp dụng giao diện Sáng/Tối
       if (appState.theme === 'dark') {
         document.documentElement.classList.add('dark');
       } else {
         document.documentElement.classList.remove('dark');
       }
 
-      // Khởi tạo bộ đếm runtime cho từng reminder
       appState.reminders.forEach(item => {
         const totalSec = getDurationInSeconds(item);
         runtimeTimers[item.id] = {
@@ -770,9 +858,6 @@
       return item.unit === 'seconds' ? val : val * 60;
     }
 
-    /*************************************************************************
-     * 4. ÂM THANH CHUÔNG BÁO NHẸ NHÀNG (WEB AUDIO API - KHÔNG CẦN FILE MP3)
-     *************************************************************************/
     function playGentleChime() {
       if (!appState.soundEnabled) return;
       try {
@@ -780,7 +865,7 @@
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
 
-        const notes = [523.25, 659.25, 783.99]; // Hợp âm Đô trưởng dịu êm (C5 - E5 - G5)
+        const notes = [523.25, 659.25, 783.99];
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -837,6 +922,21 @@
       }
     }
 
+    function toggleOverlayMode() {
+      appState.overlayWhenOtherApp = !appState.overlayWhenOtherApp;
+      saveState();
+      updateHeaderControls();
+      if (appState.overlayWhenOtherApp) {
+        if ('Notification' in window && Notification.permission === 'default') {
+          requestNotificationPermission();
+        } else {
+          showToast('Đã bật chế độ nổi thông báo khi dùng app khác (OS Notify + PiP).', 'indigo');
+        }
+      } else {
+        showToast('Đã tắt chế độ nổi thông báo khi dùng app khác.', 'slate');
+      }
+    }
+
     async function toggleWakeLock() {
       if (!('wakeLock' in navigator)) {
         showToast('Trình duyệt này chưa hỗ trợ Giữ sáng màn hình.', 'amber');
@@ -874,7 +974,6 @@
       }
     }
 
-    // Tự động khôi phục Wake Lock khi người dùng mở lại tab/ứng dụng
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && wakeLockDesired && !wakeLockSentinel) {
         requestWakeLockInternal();
@@ -887,9 +986,6 @@
       saveState();
     }
 
-    /*************************************************************************
-     * 5. HỆ THỐNG THÔNG BÁO CẠNH TRÊN MÀN HÌNH & WEB NOTIFICATION API
-     *************************************************************************/
     async function requestNotificationPermission() {
       if (!('Notification' in window)) {
         showToast('Trình duyệt này chưa hỗ trợ thông báo hệ thống.', 'amber');
@@ -899,41 +995,72 @@
         const perm = await Notification.requestPermission();
         updateHeaderControls();
         if (perm === 'granted') {
-          showToast('Đã cấp quyền thông báo Windows / Android!', 'emerald');
-          new Notification('VươnVai đã sẵn sàng!', {
-            body: 'Bạn sẽ nhận được thông báo sức khỏe ngay cả khi thu nhỏ cửa sổ.'
+          showToast('Đã cấp quyền thông báo Windows / Android / Linux!', 'emerald');
+          sendOSNotification({
+            id: 'welcome-test',
+            title: 'VươnVai đã sẵn sàng!',
+            message: 'Bạn sẽ nhận được thông báo sức khỏe ngay cả khi đang mở ứng dụng khác.'
           });
         } else {
-          showToast('Bạn đã từ chối quyền thông báo hệ thống.', 'rose');
+          showToast('Thông báo hệ thống đang bị từ chối hoặc chặn.', 'rose');
         }
       } catch (e) {
         console.error(e);
       }
     }
 
-    function sendOSNotification(item) {
+    async function sendOSNotification(item) {
+      if (!appState.overlayWhenOtherApp) return;
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+      const title = `VươnVai: ${item.title}`;
+      const options = {
+        body: item.message,
+        tag: 'vuonvai-' + item.id,
+        renotify: true,
+        requireInteraction: false,
+        silent: true
+      };
+
       try {
-        const notif = new Notification(`VươnVai: ${item.title}`, {
-          body: item.message,
-          tag: 'vuonvai-' + item.id,
-          renotify: true,
-          silent: true // Đã có âm thanh Web Audio riêng êm dịu hơn
-        });
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && typeof reg.showNotification === 'function') {
+            await reg.showNotification(title, options);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const notif = new Notification(title, options);
         notif.onclick = () => {
           window.focus();
           notif.close();
         };
       } catch (e) {
-        // Fallback nếu môi trường yêu cầu ServiceWorkerRegistration.showNotification
-        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
-          navigator.serviceWorker.ready.then(reg => {
-            reg.showNotification(`VươnVai: ${item.title}`, {
-              body: item.message,
-              tag: 'vuonvai-' + item.id
-            });
-          }).catch(() => {});
-        }
+        console.warn('Không gửi được OS Notification:', e);
+      }
+    }
+
+    async function tryOpenFloatingPopup(item) {
+      if (!appState.overlayWhenOtherApp) return;
+      // Chỉ thử mở cửa sổ nhỏ khi người dùng không đang ở trang chính hoặc khi người dùng bật chế độ nổi
+      if (document.visibilityState === 'visible') return;
+
+      if ('documentPictureInPicture' in window && typeof window.documentPictureInPicture.requestWindow === 'function') {
+        try {
+          const pipWin = await window.documentPictureInPicture.requestWindow({
+            width: 360,
+            height: 165
+          });
+          pipWin.document.body.style.cssText = 'margin:0;padding:14px;font-family:Inter,system-ui,sans-serif;background:#0f172a;color:#f8fafc;display:flex;flex-direction:column;justify-content:center;gap:6px;';
+          pipWin.document.innerHTML = `
+            <div style="font-size:11px;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:0.05em;">VươnVai • Nhắc nhở</div>
+            <div style="font-size:15px;font-weight:700;">${escapeHTML(item.title)}</div>
+            <div style="font-size:12px;color:#cbd5e1;line-height:1.45;">${escapeHTML(item.message)}</div>
+          `;
+        } catch (_) {}
       }
     }
 
@@ -941,13 +1068,11 @@
       activeBannerReminderId = item.id;
       const theme = COLOR_THEMES[item.color] || COLOR_THEMES.sky;
 
-      // 1. Kích hoạt hào quang cạnh trên màn hình (Top Screen-Edge Glow Aura)
       const aura = document.getElementById('top-edge-aura');
       aura.style.background = theme.auraGradient;
       aura.style.boxShadow = theme.auraShadow;
       aura.classList.add('active');
 
-      // 2. Cập nhật nội dung thanh trượt cạnh trên
       const banner = document.getElementById('top-edge-banner');
       const iconWrap = document.getElementById('banner-icon-wrap');
       const badge = document.getElementById('banner-badge');
@@ -969,12 +1094,11 @@
 
       banner.classList.add('visible');
 
-      // 3. Phát chuông, rung nhẹ (trên mobile) & gửi thông báo OS
       playGentleChime();
       triggerGentleVibration();
       sendOSNotification(item);
+      tryOpenFloatingPopup(item);
 
-      // 4. Tự động ẩn banner sau 14 giây để không làm phiền nếu người dùng đang bận
       clearTimeout(bannerAutoHideTimer);
       clearInterval(bannerProgressInterval);
 
@@ -1037,9 +1161,6 @@
       }
     }
 
-    /*************************************************************************
-     * 6. BỘ ĐẾM THỜI GIAN CHÍNH XÁC CAO (DỰA TRÊN TIMESTAMP THỰC TẾ)
-     *************************************************************************/
     setInterval(() => {
       const now = Date.now();
       let needRender = false;
@@ -1051,7 +1172,6 @@
         if (item.enabled && rt.endTimeMs) {
           const diffSec = Math.ceil((rt.endTimeMs - now) / 1000);
           if (diffSec <= 0) {
-            // Đã hết giờ -> Kích hoạt cảnh báo và tự động reset chu kỳ mới
             triggerReminderAlert(item, false);
             const fullSec = getDurationInSeconds(item);
             rt.totalSec = fullSec;
@@ -1096,9 +1216,6 @@
       }
     }
 
-    /*************************************************************************
-     * 7. ĐIỀU KHIỂN TỪNG BỘ ĐẾM & TOÀN BỘ HỆ THỐNG
-     *************************************************************************/
     function toggleReminderEnabled(id) {
       const item = appState.reminders.find(r => r.id === id);
       if (!item) return;
@@ -1187,9 +1304,6 @@
       showToast('Đã khôi phục 3 bộ đếm mặc định ban đầu!', 'sky');
     }
 
-    /*************************************************************************
-     * 8. MODAL THÊM / SỬA LỜI NHẮC NHỞ
-     *************************************************************************/
     function openAddModal() {
       document.getElementById('modal-title').textContent = 'Thêm lời nhắc nhở mới';
       document.getElementById('edit-reminder-id').value = '';
@@ -1239,7 +1353,6 @@
       const color = document.querySelector('input[name="input-color"]:checked')?.value || 'sky';
 
       if (id) {
-        // Cập nhật lời nhắc hiện có
         const existing = appState.reminders.find(r => r.id === id);
         if (existing) {
           existing.title = title;
@@ -1257,7 +1370,6 @@
           showToast('Đã cập nhật cấu hình lời nhắc!', 'emerald');
         }
       } else {
-        // Thêm lời nhắc mới
         const newId = 'custom-' + Date.now();
         const newItem = {
           id: newId,
@@ -1297,9 +1409,6 @@
       modal.classList.remove('flex');
     }
 
-    /*************************************************************************
-     * 9. RENDER GIAO DIỆN THẺ & CẬP NHẬT TRẠNG THÁI
-     *************************************************************************/
     function getReminderIconSVG(type, classes = 'w-5 h-5') {
       if (type === 'eye') {
         return `<svg class="${classes}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1339,7 +1448,6 @@
         return `
           <div class="group rounded-3xl border ${item.enabled ? 'border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/90' : 'border-slate-200/60 dark:border-slate-800/50 bg-slate-100/60 dark:bg-slate-900/40 opacity-80'} p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
             <div>
-              <!-- Header của thẻ -->
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
                   <div class="w-10 h-10 rounded-2xl ${theme.iconBg} flex items-center justify-center text-white shrink-0 shadow-sm">
@@ -1355,7 +1463,6 @@
                   </div>
                 </div>
 
-                <!-- Công tắc Bật / Tắt -->
                 <button onclick="toggleReminderEnabled('${item.id}')" role="switch" aria-checked="${item.enabled}"
                   class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${item.enabled ? 'bg-sky-600' : 'bg-slate-300 dark:bg-slate-700'}"
                   title="${item.enabled ? 'Đang bật - Bấm để tạm dừng' : 'Đang tắt - Bấm để bật'}">
@@ -1363,7 +1470,6 @@
                 </button>
               </div>
 
-              <!-- Đồng hồ vòng tròn đếm ngược -->
               <div class="my-5 flex items-center justify-center">
                 <div class="relative w-24 h-24 flex items-center justify-center">
                   <svg class="w-full h-full -rotate-90" viewBox="0 0 84 84">
@@ -1384,13 +1490,11 @@
                 </div>
               </div>
 
-              <!-- Nội dung thông báo -->
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-3 leading-relaxed line-clamp-3">
                 "${escapeHTML(item.message)}"
               </p>
             </div>
 
-            <!-- Thanh công cụ dưới cùng của thẻ (nút to rõ chuẩn cảm ứng Mobile) -->
             <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
               <button onclick="testReminderNow('${item.id}')"
                 class="min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-semibold text-sky-600 dark:text-sky-400 bg-sky-500/10 hover:bg-sky-500/20 active:scale-[0.97] transition flex items-center gap-1.5">
@@ -1470,8 +1574,35 @@
       }
     }
 
+    function updateNetworkStatusUI() {
+      const badge = document.getElementById('network-status-badge');
+      const dot = document.getElementById('network-status-dot');
+      const text = document.getElementById('network-status-text');
+      if (!badge || !dot || !text) return;
+
+      const isOnline = navigator.onLine;
+      if (isOnline) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+        text.textContent = 'Có mạng';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+        text.textContent = 'Chế độ Offline (Không mạng)';
+      }
+    }
+
+    window.addEventListener('online', () => {
+      updateNetworkStatusUI();
+      showToast('Đã kết nối lại mạng!', 'emerald');
+    });
+
+    window.addEventListener('offline', () => {
+      updateNetworkStatusUI();
+      showToast('Đang mất mạng — VươnVai vẫn hoạt động bình thường!', 'amber');
+    });
+
     function updateHeaderControls() {
-      // 1. Âm thanh
       const soundIcon = document.getElementById('sound-icon');
       const soundLabel = document.getElementById('sound-label');
       const soundPill = document.getElementById('sound-pill');
@@ -1491,7 +1622,6 @@
         }
       }
 
-      // 2. Rung nhẹ trên Mobile
       const vibrateIcon = document.getElementById('vibrate-icon');
       const vibrateLabel = document.getElementById('vibrate-label');
       const vibratePill = document.getElementById('vibrate-pill');
@@ -1509,7 +1639,6 @@
         }
       }
 
-      // 3. Giữ sáng màn hình (Screen Wake Lock)
       const wakeIcon = document.getElementById('wakelock-icon');
       const wakeLabel = document.getElementById('wakelock-label');
       const wakePill = document.getElementById('wakelock-pill');
@@ -1528,7 +1657,20 @@
         }
       }
 
-      // 4. Quyền thông báo hệ thống
+      const overlayLabel = document.getElementById('overlay-label');
+      const overlayPill = document.getElementById('overlay-pill');
+      if (overlayLabel && overlayPill) {
+        if (appState.overlayWhenOtherApp) {
+          overlayLabel.textContent = 'Nổi khi Fullscreen: Bật';
+          overlayPill.textContent = 'BẬT';
+          overlayPill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 shrink-0';
+        } else {
+          overlayLabel.textContent = 'Nổi khi Fullscreen: Tắt';
+          overlayPill.textContent = 'TẮT';
+          overlayPill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0';
+        }
+      }
+
       const notifLabel = document.getElementById('notif-perm-label');
       if ('Notification' in window) {
         if (Notification.permission === 'granted') {
@@ -1549,6 +1691,7 @@
         emerald: 'bg-emerald-500',
         amber: 'bg-amber-500',
         rose: 'bg-rose-500',
+        indigo: 'bg-indigo-500',
         slate: 'bg-slate-500'
       }[color] || 'bg-sky-500';
 
@@ -1575,9 +1718,9 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Khởi chạy ứng dụng khi tải trang
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      updateNetworkStatusUI();
       updateHeaderControls();
       renderReminders();
     });
